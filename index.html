@@ -442,6 +442,33 @@
     .gallery-grid{columns:2 160px;}
   }
 
+  /* ---------- 3D WORK ---------- */
+  .threed{background:var(--paper); padding:110px 0 100px;}
+  .threed-head{margin-bottom:70px;}
+  .threed-head h2{font-size:clamp(38px,6vw,64px); margin-top:14px;}
+  .threed-head p{font-size:15px; line-height:1.7; color:var(--grey-dark); max-width:520px; margin-top:20px;}
+  .threed .case{border-bottom:1px solid var(--line-on-light);}
+  .threed .case-media.split img,
+  .threed .case-media.split video{
+    width:100%; aspect-ratio:4/5; height:auto; object-fit:cover;
+    border-radius:6px; display:block; background:#000;
+  }
+  .threed-sub{margin:70px 0 30px;}
+  .threed-grid{display:flex; gap:18px; align-items:flex-start;}
+  .threed-item{flex:var(--ar) 1 0; min-width:0; cursor:zoom-in;}
+  .threed-frame{border-radius:6px; overflow:hidden; aspect-ratio:var(--ar); background:var(--paper-dim);}
+  .threed-frame img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+  .threed-item:hover .threed-frame img{transform:scale(1.045);}
+  .threed-cap{
+    display:flex; justify-content:space-between; gap:12px; margin-top:14px;
+    font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+  }
+  .threed-cap span:last-child{color:var(--grey);}
+  @media (max-width:860px){
+    .threed-grid{flex-direction:column;}
+    .threed-item{flex:none; width:100%;}
+  }
+
   /* ---------- LIGHTBOX ---------- */
   .lightbox{
     position:fixed; inset:0; z-index:200;
@@ -785,6 +812,49 @@
   </div>
 </section>
 
+<!-- 3D WORK -->
+<section class="threed" id="threed">
+  <div class="wrap">
+    <div class="threed-head">
+      <p class="eyebrow">05 — 3D Work</p>
+      <h2>3D work.</h2>
+      <p>Product shots, packaging and small object studies built in 3D — a growing part of the practice, from concept brands to personal experiments.</p>
+    </div>
+
+    <!-- CASE STUDY: copy this whole block for new 3D projects (add "flip" to the class to swap sides) -->
+    <div class="case">
+      <div class="case-media split">
+        <video autoplay muted loop playsinline preload="metadata" poster="3d/sodalicious-anim-poster.jpg">
+          <source src="3d/sodalicious-anim.mp4" type="video/mp4">
+        </video>
+        <img src="3d/sodalicious-cans.jpg" alt="Three Sodalicious neon soda cans on a blue background" loading="lazy">
+      </div>
+      <div class="case-text">
+        <p class="case-kicker">Concept Brand — Social Media Exercise</p>
+        <h3>Sodalicious<br>Fizz After Dark</h3>
+        <p>A fictional soda brand created as a social media exercise. A late-night, neon-lit can design — city skyline, glowing hexagon bolt and a three-flavour colour system — modelled, lit and rendered in 3D, then brought to life as a short looping animation for the feed.</p>
+        <div class="case-tags"><span>3D Product Render</span><span>Packaging Design</span><span>Social Media</span></div>
+      </div>
+    </div>
+
+    <div class="threed-sub">
+      <p class="eyebrow">More Studies</p>
+    </div>
+
+    <!-- STUDIES: --ar is the image width/height ratio. Add more .threed-item blocks (or a new .threed-grid row) here -->
+    <div class="threed-grid">
+      <div class="threed-item" style="--ar:0.818">
+        <div class="threed-frame"><img src="3d/bite-me-boy.jpg" alt="Orange handheld game console with a bite taken out of the corner, playing Streets of Rage 4" loading="lazy"></div>
+        <div class="threed-cap"><span>Bite Me Boy</span><span>Handheld Concept</span></div>
+      </div>
+      <div class="threed-item" style="--ar:1.778">
+        <div class="threed-frame"><img src="3d/donut-coffee.jpg" alt="Pink glazed donut on a plate beside a blue coffee mug on a wooden table" loading="lazy"></div>
+        <div class="threed-cap"><span>Donut &amp; Coffee</span><span>Still Life Study</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox">
   <div class="lightbox-inner">
@@ -834,7 +904,7 @@
       if(en.isIntersecting){ en.target.style.opacity=1; en.target.style.transform='translateY(0)'; }
     });
   },{threshold:0.15});
-  document.querySelectorAll('.case, .process-item, .gallery-item').forEach(el=>{
+  document.querySelectorAll('.case, .process-item, .gallery-item, .threed-item').forEach(el=>{
     el.style.opacity=0;
     el.style.transform='translateY(24px)';
     el.style.transition='opacity .6s ease, transform .6s ease';
@@ -842,11 +912,11 @@
   });
   // Lightbox for gallery
   (function(){
-    const items = Array.from(document.querySelectorAll('.gallery-item'));
+    const items = Array.from(document.querySelectorAll('.gallery-item, .threed-item'));
     const data = items.map(el => ({
       src: el.querySelector('img').dataset.full || el.querySelector('img').src,
       alt: el.querySelector('img').alt,
-      cap: el.querySelector('.cap').textContent
+      cap: (el.querySelector('.cap') || el.querySelector('.threed-cap span')).textContent
     }));
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lbImg');
